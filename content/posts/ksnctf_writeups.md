@@ -3,6 +3,8 @@ title = "Ksnctf writeup"
 date = 2026-02-07T17:29:43+09:00
 description = "解き次第書く"
 draft = false
+[extra]
+katex = true
 +++
 
 解き次第書く
@@ -359,3 +361,104 @@ GENDER
 
 となり、イニシャルがFLAGになった。同様にuser00からuser20までの単語を順番に並べてフラグ獲得。
 
+# 16 MathⅠ
+RSAの計算問題っぽい。$e,n,c$が与えられており、$n$の素因数分解に成功して、$p,q$が与えられている。
+
+$\phi(N)=(p-1)(q-1)$および、$ed\equiv1\pmod{\phi(N)}$となる$d$を求めることで平文が計算できる。
+
+[参考](https://www3.cuc.ac.jp/~miyata/mathprg/nt/invmod.html)より、この$d$はモジュラ逆数というらしい。
+
+pythonの組み込み関数の[pow\(\)](https://docs.python.org/ja/3/builtins/functions.html#pow)でモジュラ逆数が計算できるとのこと。
+
+やってみる。
+```python
+e = 65537
+n = 15173302362629...
+c = 22554959262849...
+
+p = 34111525225922...
+q = 44481453884385...
+
+n = p*q
+
+phiN = (p - 1) * (q - 1)
+
+d = pow(e, -1, phiN)
+print(d)
+```
+
+```powershell
+PS G:\ksnCTF\Math1> python .\test.py
+12745786985480...
+```
+
+正常に$d$が計算できたので平文$m$も計算する。
+平文$m$は次の式で計算できる。
+
+$m\equiv c^d\pmod{N}$
+
+先程のプログラムに追記する。なお、$m$の文字化方法は問題文に書いてあるものを使用するとエラーが起きるので変更している。
+
+```python
+m = pow(c, d, n)
+
+hex_str = "%0512x" % m
+print (bytes.fromhex(hex_str))
+```
+
+```powershell
+PS G:\ksnCTF\Math1> python .\test.py
+b'This is 4096bit RSA.\nThe flag is FLAG_NbZ6g.....
+```
+
+# 17 MathⅡ
+
+暗号学において、モジュロ演算はどれほど重要か？　とのこと。
+
+巨大な整数$x$と、$y^{101} = x$を満たす値$y$を求める必要がある。
+
+ここで、$y$を求める方法を考えてみると以下の2つを思いつく。
+- $y$の値を二分探索で探す。
+- 純粋に$y=\sqrt[101]{x}$を計算する。
+
+今回は二分探索で探してみる。y_maxの値は101乗してxを超えそうな値なら何でも良い（はず）
+```python
+x = 27480400234..........
+
+y_min = 0
+y_max = 10**50
+
+while(1):
+  # 範囲の真ん中を基準に設定。
+  y_now =(y_min + y_max) // 2
+  print('y=',y_now)
+  # 101乗する。
+  x_tmp = pow(y_now, 101)
+
+  # xの値を超えたら、範囲の最大値を現在の基準に設定して、範囲を前半のみにする。
+  if(x_tmp > x):
+      y_max = y_now
+      continue
+
+  # xの値未満なら、範囲の最小値を現在の基準に設定して、範囲を後半のみにする。
+  if(x_tmp < x):
+      y_min = y_now
+      continue
+
+  # xと同じなら、計算完了。
+  if(x_tmp == x):
+      break
+```
+
+```powershell
+G:\ksnCTF\Math2> python .\solver.py
+y= 50000000000000000000000000000000000000000000000000
+y= 25000000000000000000000000000000000000000000000000
+y= 12500000000000000000000000000000000000000000000000
+<略>
+y= 545783032743911043438387247245888260278
+.
+.
+.
+y= 54578303274<略>
+```
