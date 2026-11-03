@@ -304,7 +304,7 @@ user01:$6$ffl1bXDBqKUiD$PoXP69PaxTTX.cgz<略>
 ...
 ```
 
-また、user99にて辞書ファイルのURLが与えられている。
+また、最後のuser99で辞書ファイルのURLが与えられている。
 
 ```
 user99:$6$SHA512IsStrong$DictionaryIsHere.http//ksnctf.sweetduet.info/q/14/dicti0nary_8Th64ikELWEsZFrf.txt:15491:0:99999:7:::
@@ -462,3 +462,49 @@ y= 545783032743911043438387247245888260278
 .
 y= 54578303274<略>
 ```
+
+# 18 USB flash drive
+.imgファイルが入ったzipが与えられる。
+
+![](/images/ksnctf18-1.png)
+
+このimgをFTK Imagerで開くと削除されたと思われる「Liberty Leading the People.jpg」が見つかる。
+
+![](/images/ksnctf18-2.png)
+
+File Listに存在する6つのファイルを開いてみるとフラグが分割されていた。
+
+![](/images/ksnctf18-3.png)
+![](/images/ksnctf18-4.png)
+
+# 19 ZIP de kure
+暗号化zipの中に、flag.htmlとStandard-lock-key.jpgの2つのファイルがある。
+![alt text](/images/ksnctf19-1.png)
+
+
+ファイル名以外にヒントがないので、jpgのファイル名をググると、同名のファイルを[wikipedia](https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Standard-lock-key.jpg)で見つけた。
+
+これより、既知平文攻撃が可能だと仮定して攻撃した。[参考](https://sanya.sweetduet.info/understandzip/understandzip.pdf)
+
+[pkcrack](https://github.com/keyunluo/pkcrack)を使用して攻撃を行う。
+
+- -c：暗号化zip内の平文が判明しているファイルの名前
+- -C：暗号化zip
+- -p：平文のファイル
+- -d：暗号化を解いたzipファイルの出力先
+```
+PS G:\pkcrack-master\pkcrack-master\bin> pkcrack.exe -c Standard-lock-key.jpg -C G:\ksnCTF\zip\flag.zip -p G:\ksnCTF\zip\Standard-lock-key.jpg -d test.zip
+Files read. Starting stage 1 on Tue Nov  3 22:43:27 2026
+Generating 1st generation of possible key2_255975 values...done.
+Found 4194304 possible key2-values.
+Now we're trying to reduce these...
+Lowest number: 986 values at offset 248213
+Lowest number: 948 values at offset 248202
+＜略＞
+Stage 2 completed. Starting zipdecrypt on Tue Nov  3 22:43:38 2026
+Decrypting flag.html (250d8b78ce908fe210d7c091)... OK!
+Decrypting Standard-lock-key.jpg (037d8119e2c2884a4a665d91)... OK!
+Finished on Tue Nov  3 22:43:38 2026
+```
+
+復号したzipのflag.htmlにフラグ
