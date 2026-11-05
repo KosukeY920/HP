@@ -508,3 +508,117 @@ Finished on Tue Nov  3 22:43:38 2026
 ```
 
 復号したzipのflag.htmlにフラグ
+
+
+# 20 GOO913
+円周率の連続した桁で最初に見つかる10桁の素数がフラグとのこと。
+
+10桁ということは最大で、9,999,999,999 -> 約100億である。このような大きい値を素直に2以上の数で割っていく素数判定方は誤りではないが、円周率のどこにあるかわからない素数を見つけるのには適していない。
+
+素数判定法で適当にググると、Wheel factorizationという方法が見つかった。[参考](https://qiita.com/ppza53893/items/e0f464340d6f97760cd5#4-wheel-factorization%E3%82%92%E4%BD%BF%E3%81%86)
+
+この判定法の解説は省略するが、素直に数値を割っていく方法よりも十分に高速である。
+
+計算プログラム
+```python
+pi="141592653...<2000桁程度の円周率>"
+
+def trial_wheel_factorize(n: int):
+    assert n > 1
+    if n in [2, 3, 5]:
+        return True
+    elif n%2 == 0 or n%3 == 0 or n%5 == 0:
+        return False
+    i = 7
+    c = 0
+    wheel = [4, 2, 4, 2, 4, 6, 2, 6]
+    while i < n**0.5+1:
+        if n%i == 0:
+            return False
+        i += wheel[c%8]
+        c += 1
+    return True
+
+i=0
+while(1):
+    #円周率を先頭から10桁切り出す
+    num = int(pi[i:i+10])
+    print(num)
+    if trial_wheel_factorize(num):
+        print(num)
+        break
+    i += 1
+```
+
+# 22 Square Cipher
+大文字・小文字が混ざったアルファベット列が大量に与えられる。
+```
+oomktvziqtaovmmpxzoqrzsxlpwpgoj
+uDQEMISYnnVYnvyWRhHsDXnSCXAVVZj
+tZbknedErdpvAwQWpUiLqOxIqpafvXp
+dXoAVWcKppbEPuaqmXWjXJwRoRFOoEg
+<略>
+```
+
+一瞬BASE64のように見えたが、実は大文字を1、小文字を0として置換してやるとQRコードになるらしい。
+
+適当に正規表現を使って置換したあとに、1の場合は黒塗りにする条件付き書式を設定したエクセル方眼紙にぶち込んでみる。
+
+
+![](/images/ksnctf22-1.png)
+
+適当に読み込むとフラグが入っている。
+
+# 24 Rights out
+EXEが与えられる。起動すると矢印が書かれた25個のボタンが現れる。
+
+![](/images/ksnctf24-1.png)
+
+適当なボタンをクリックしてみると、押したボタンとその四方のボタンが灰色になった。
+おそらく、ある順番で押すと全部が灰色になって、フラグが出てくるっぽいが、めんどくさいのでEXEを解析する。
+![](/images/ksnctf24-2.png)
+
+まずは、[Detect It Easy](https://github.com/horsicq/detect-it-easy)で開いてみると、これは.NETで書かれたプログラムということが判明した。
+![](/images/ksnctf24-3.png)
+
+.NETのプログラムはソースコードを復元することができるため、[ILSpy](https://github.com/icsharpcode/ilspy)で開いてソースコードを確認してみる。
+
+![](/images/ksnctf24-4.png)
+
+怪しすぎるcheck関数を発見した。
+どうやら、`array2`の各要素に対して、`array[インデックス % 8]`をXORして、それをacsii変換しているっぽい。
+
+適当にpythonで復号してみる。
+
+```python
+array = [1,7,16,11,14,19,20,18]
+
+array2 = [85,111,117,43,104,127,117,117,33,110,99,43,72,95,85,85,94,66,120,98,79,117,68,83,64,94,39,65,73,32,65,72,51]
+
+text = ""
+
+for j in range(0, len(array2)):
+    text += chr(array2[j] ^ array[j % len(array)])
+
+print(text)
+```
+
+```powershell
+PS G:\ksnCTF\Rightsout> python .\solver.py
+The flag is FLAG_Eh<略>
+```
+
+# 25 Reserved
+タイトル及び、与えられた文字列から何らかのプログラミング言語の予約語に関する問題っぽい。
+
+```
+length q chr uc and print chr ord uc qw....
+```
+
+とりあえずVSCodeにコピーしてみると、Perlとしてシンタックスハイライトされた。
+
+![](/images/ksnctf25-1.png)
+
+言語が判明したらこっちのもの。ローカルにPerl環境がなかったのでオンラインの実行環境で実行する。
+
+![](/images/ksnctf25-2.png)
