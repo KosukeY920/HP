@@ -1,13 +1,13 @@
 +++
 title = "Ksnctf writeup"
-date = 2026-02-07T17:29:43+09:00
-description = "解き次第書く"
+date = 2026-11-06T23:57:00+09:00
+description = "解き次第書く 全部自力で解いたわけではない。"
 draft = false
 [extra]
 katex = true
 +++
 
-解き次第書く
+解き次第書く 全部自力で解いたわけではない。
 # 2 Easy Cipher
 ただのROT13
 
@@ -622,3 +622,46 @@ length q chr uc and print chr ord uc qw....
 言語が判明したらこっちのもの。ローカルにPerl環境がなかったのでオンラインの実行環境で実行する。
 
 ![](/images/ksnctf25-2.png)
+
+# 28 Lo-Tech Cipher
+zipファイルが与えられる。中身は2枚のpng
+
+![](/images/ksnctf28-1.png)
+
+どちらもノイズのような画像だった。こういうのはXORしたくなるよね。
+![](/images/ksnctf28-2.png)
+
+![](/images/ksnctf28-3.png)
+最後のshareはZIP内にあるとのこと。
+
+secret.zip内を検索すると、ファイルの先頭にPNGがあるのがわかった。
+![](/images/ksnctf28-4.png)
+
+取り出して先程の2枚と重ねるとフラグ。※3枚の画像のXORをとるのがめんどくさそうだったのでGIMPでシンプルに重ねている。
+
+![](/images/ksnctf28-5.png)
+
+# 29 Double Blind
+このdocxの著者は誰かとのこと。
+
+docxはzipであるため、拡張子をzipに変更して解凍してファイルを漁ってみる。
+
+word/document.xmlに画像のファイルパスが存在し、そのパスのユーザ名の位置にフラグ。
+LとAの間のxはいらない。
+
+```xml
+....
+<pic:nvPicPr>
+    <pic:cNvPr id="0" name="Picture 2"
+        descr="C:\Users\FLxAG_NTS<略>\Documents\paper\P is equal to NP\remove_x\200px-Complexity_subsets_pspace.svg.png" />
+    <pic:cNvPicPr>
+        <a:picLocks noChangeAspect="1" noChangeArrowheads="1" />
+    </pic:cNvPicPr>
+</pic:nvPicPr>
+....
+```
+
+## 参考
+LibreOffice Writerの場合、docxを開いて、画像のプロパティ→アクセシビリティの「説明」を確認すると解凍せずにフラグを入手できる。
+
+![](/images/ksnctf29-1.png)
