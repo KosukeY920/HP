@@ -26,14 +26,23 @@ style = "class"
 
 favicon = "images/favicon.ico"
 allowed_domains = [
-    { directive = "script-src", domains = ["'self'", "https://www.googletagmanager.com"] },
+    { directive = "script-src", domains = [
+        "'self'", 
+        "https://www.googletagmanager.com",
+        "https://platform.x.com",
+        "https://platform.twitter.com"
+    ] },
     { directive = "connect-src", domains = [
         "https://*.google-analytics.com",
         "https://*.analytics.google.com",
         "https://*.googletagmanager.com",
         "https://*.google.com"
     ]},
-    { directive = "frame-src", domains = ["https://www.google.com"]},
+    { directive = "frame-src", domains = [
+        "https://www.google.com",
+        "https://platform.x.com",
+        "https://platform.twitter.com"
+    ]},
 ]
 
 long_date_format = "yyyy-MM-dd"
