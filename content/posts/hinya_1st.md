@@ -9,6 +9,9 @@ draft = false
 
 北海道：旭川、沖縄：石垣島で撮影したと本人の[コメント](https://moca-news.net/artdisp.php?artid=202612101900a02)で語られている。　撮影地を市町村名まで教えてくれるひー、神　すき
 
+<iframe src="https://www.google.com/maps/d/embed?mid=1kI9f6bGcK0dfEI_9xoXiBJh8KU2u3Cg&ehbc=2E312F&noprof=1" width="640" height="480"></iframe>
+
+
 # キービジュ
 
 旭川駅前広場で開催されている、「[ユキノワ アサヒカワ](https://machiakari.atca.jp/)」のイルミネーションの正面。
