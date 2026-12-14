@@ -41,7 +41,8 @@ allowed_domains = [
     { directive = "frame-src", domains = [
         "https://www.google.com",
         "https://platform.x.com",
-        "https://platform.twitter.com"
+        "https://platform.twitter.com",
+        "https://*.youtube-nocookie.com"
     ]},
 ]
 
