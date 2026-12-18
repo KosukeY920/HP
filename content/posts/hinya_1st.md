@@ -16,15 +16,15 @@ draft = false
 
 旭川駅前広場で開催されている、「[ユキノワ アサヒカワ](https://machiakari.atca.jp/)」のイルミネーションの正面。
 
+# 販促投稿
+## 12/10投稿画像
 
-# 12/10投稿画像
+[投稿](https://x.com/sakuraihinabook/status/2130967678898909256)
 
-<blockquote class="twitter-tweet"><p lang="ja" dir="ltr">/／<br>　📣2027年2月17日発売<br>　<a href="https://x.com/hashtag/%E6%AB%BB%E4%BA%95%E9%99%BD%E8%8F%9C?src=hash&amp;ref_src=twsrc%5Etfw">#櫻井陽菜</a> 1st写真集<br>\＼<br><br>詳細はコチラ｜<a href="https://t.co/SO0xr83iGj">https://t.co/SO0xr83iGj</a><br><br>撮影の舞台は<br>⛄️冬の北海道<br>🍉夏の沖縄<br><br>先行イメージカットを公開📸<br>発売記念イベント開催予定<a href="https://x.com/sakuraihi_na?ref_src=twsrc%5Etfw">@sakuraihi_na</a> <a href="https://t.co/rx9URrVpQf">pic.twitter.com/rx9URrVpQf</a></p>&mdash; 櫻井陽菜1st写真集｜2027年2月17日発売 (@sakuraihinabook) <a href="https://x.com/sakuraihinabook/status/2130967678898909256?ref_src=twsrc%5Etfw">December 10, 2026</a></blockquote> <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
-
-## 1枚目
+### 1枚目
 キービジュと同じなのでパス
 
-## 2枚目
+### 2枚目
 石垣ヒルズ®︎さんの[アウトドア ヴィラ](https://ishigakihills.com/room/outdoor-villa/)のプールかな？？
 
 - プールの縁のタイルの隙間が青色
@@ -34,12 +34,40 @@ draft = false
 上記の特徴から、石垣島内のプールがある宿泊施設を全部調査したところ最も似ているのがアウトドア ヴィラだった。
 写真集発売後に精査する。
 
-## 3, 4枚目
+### 3, 4枚目
 不明
+
+写真集発売後に精査する。
 
 
 ## 12/11投稿動画
 
-<blockquote class="twitter-tweet"><p lang="ja" dir="ltr">📣明日から発売開始<br>12月12日（土）11:00～<a href="https://t.co/rd5kQp1tt8">https://t.co/rd5kQp1tt8</a><a href="https://x.com/hashtag/%E6%AB%BB%E4%BA%95%E9%99%BD%E8%8F%9C?src=hash&amp;ref_src=twsrc%5Etfw">#櫻井陽菜</a> 1st写真集 発売記念イベント<br>2027.2.20｜SHIBUYA TSUTAYA<br><br>🔻写真集の発売日当日も<br>アニメイト⏩️<a href="https://t.co/lvuFAtFYn5">https://t.co/lvuFAtFYn5</a><br>ゲーマーズ⏩️<a href="https://t.co/DyDSrgrjrg">https://t.co/DyDSrgrjrg</a> <a href="https://t.co/c53tbfL7V9">pic.twitter.com/c53tbfL7V9</a></p>&mdash; 櫻井陽菜1st写真集｜2027年2月17日発売 (@sakuraihinabook) <a href="https://x.com/sakuraihinabook/status/2131370653081284935?ref_src=twsrc%5Etfw">December 11, 2026</a></blockquote> <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+[投稿](https://x.com/sakuraihinabook/status/2131370653081284935)
 
-ユーグレナ石垣港離島ターミナルさん近くの歩道
+ユーグレナ石垣港離島ターミナル近くの歩道
+
+## 12/12投稿画像
+
+[投稿](https://x.com/sakuraihinabook/status/2131737638810063028)
+
+12/10と同じ場所？
+
+## 12/13投稿動画
+
+[投稿](https://x.com/sakuraihinabook/status/2132108582351188163)
+
+12/11と同じ場所
+
+## 12/14投稿画像
+
+[投稿](https://x.com/sakuraihinabook/status/2132451876474155095)
+
+12/10と同じ場所？
+
+## 12/18投稿画像
+
+[投稿](https://x.com/sakuraihinabook/status/2133909849281061374)
+
+飲み屋街
+
+右側の[島料理 とんでみーな](https://maps.app.goo.gl/4k3jPejXu5k2sHDD6)ってお店、気になる
