@@ -71,3 +71,10 @@ draft = false
 飲み屋街
 
 右側の[島料理 とんでみーな](https://maps.app.goo.gl/4k3jPejXu5k2sHDD6)ってお店、気になる
+
+## 12/19投稿動画
+[投稿](https://x.com/sakuraihinabook/status/2134300408504000755)
+
+七条緑道
+
+こちらもユキノワ アサヒカワのイルミネーション
