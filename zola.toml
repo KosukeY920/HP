@@ -48,3 +48,8 @@ allowed_domains = [
 
 long_date_format = "yyyy-MM-dd"
 short_date_format = "yyyy-MM-dd"
+
+toc = true
+
+[slugify]
+anchors = "safe"
