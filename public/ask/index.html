@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配信アーカイブに質問する</title>
+<style>
+  :root { color-scheme: light dark; --line: #8886; --sub: #777; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 36rem; padding: 1rem; font-family: system-ui, sans-serif; line-height: 1.7; }
+  h1 { font-size: 1.25rem; }
+  textarea, button { font: inherit; font-size: 1rem; }
+  textarea { width: 100%; min-height: 6rem; padding: .6rem; border: 1px solid var(--line); border-radius: .5rem; }
+  button { min-height: 2.75rem; border: 1px solid var(--line); border-radius: .5rem; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .count, .note, .meta { color: var(--sub); font-size: .85rem; }
+  .count { text-align: right; }
+  .count.over { color: #d33; }
+  .examples button { display: block; width: 100%; margin-bottom: .5rem; padding: .4rem .6rem; text-align: left; font-size: .9rem; }
+  #send { width: 100%; margin-top: .5rem; font-weight: bold; }
+  #status:not(:empty), #answer:not(:empty) { margin-top: 1rem; }
+  #answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .card { margin-top: .75rem; padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; overflow-wrap: anywhere; }
+  .card a { display: inline-block; margin-right: 1rem; padding: .4rem 0; }
+</style>
+</head>
+<body>
+<h1>配信アーカイブに質問する</h1>
+<form id="form">
+  <label for="question">配信での出来事を聞いてください(200字まで)</label>
+  <textarea id="question" required></textarea>
+  <div class="count" id="count">0 / 200</div>
+  <p class="note">質問と回答は改善のために記録します。個人情報は書かないでください</p>
+  <div class="examples" id="examples">
+    <button type="button">花帆が学校で迷子になったとき、誰がどうやって助けてくれた？</button>
+    <button type="button">さやかが綴理を起こすときの3ステップを教えて</button>
+    <button type="button">花帆の家でよく使う「ちくわ耳」ってどういう意味？</button>
+  </div>
+  <div id="turnstile"></div>
+  <button type="submit" id="send" disabled>質問する</button>
+</form>
+<div id="status" role="status"></div>
+<div id="answer" aria-live="polite"></div>
+<div id="sources"></div>
+<noscript>このページの利用には JavaScript が必要です。</noscript>
+
+<script>
+"use strict";
+// 公開前に、Turnstile のサイトキーに置き換える。手元ではテスト用のキーを使う
+const SITE_KEY = ["localhost", "127.0.0.1"].includes(location.hostname)
+  ? "1x0000000000000000000000000000000AA"
+  : "0x4AAAAAAHEY35n-L07fs28x";
+const MAX = 200;
+const CLOSED = "本日の受付は終了しました。毎日9:00に再開します";
+
+const $ = (id) => document.getElementById(id);
+let token = "";
+let widget;
+let busy = false;
+
+// サーバーから来た文字は、すべて textContent で入れる(HTMLとして解釈させない)
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function link(href, text) {
+  if (!/^https?:\/\//i.test(href)) return null;
+  const a = el("a", text);
+  a.href = href;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  return a;
+}
+
+const clock = (sec) =>
+  [Math.floor(sec / 3600), Math.floor(sec / 60) % 60, sec % 60].map((n) => String(n).padStart(2, "0")).join(":");
+
+function update() {
+  const length = [...$("question").value.trim()].length;
+  $("count").textContent = `${length} / ${MAX}`;
+  $("count").classList.toggle("over", length > MAX);
+  $("send").disabled = busy || !token || length === 0 || length > MAX;
+}
+
+function show(data) {
+  $("answer").textContent = data.answer;
+  data.sources.forEach((s, i) => {
+    const card = el("div", undefined, "card");
+    card.append(el("strong", `[${i + 1}] ${s.title}`), el("div", `${s.date} ・ ${s.heading}`, "meta"));
+    const links = [
+      link(s.url, s.sec === null ? "動画を見る" : `動画を ${clock(s.sec)} から見る`),
+      link(s.page_url, "要約ページ"),
+    ].filter(Boolean);
+    card.append(...links);
+    $("sources").append(card);
+  });
+}
+
+// Turnstile の読み込みが終わると呼ばれる
+function onTurnstile() {
+  const set = (value) => { token = value; update(); };
+  widget = turnstile.render("#turnstile", {
+    sitekey: SITE_KEY,
+    size: "flexible",
+    callback: set,
+    "expired-callback": () => set(""),
+    "error-callback": () => set(""),
+  });
+}
+
+$("question").addEventListener("input", update);
+$("examples").addEventListener("click", (e) => {
+  if (e.target.tagName !== "BUTTON") return;
+  $("question").value = e.target.textContent;
+  update();
+});
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if ($("send").disabled) return;
+  busy = true;
+  update();
+  $("answer").textContent = "";
+  $("sources").replaceChildren();
+  $("status").textContent = "回答を作っています…";
+  try {
+    const res = await fetch("/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: $("question").value.trim(), token }),
+    });
+    // Workers の上限超過などは JSON ではないページが返る
+    const data = await res.json().catch(() => null);
+    if (res.ok && data) {
+      $("status").textContent = "";
+      show(data);
+    } else {
+      $("status").textContent =
+        data?.error ?? (res.status === 429 ? CLOSED : "回答を作れませんでした。時間をおいてもう一度試してください");
+    }
+  } catch {
+    $("status").textContent = "接続できませんでした。通信環境を確認してください";
+  } finally {
+    // トークンは1回しか使えないので取り直す
+    busy = false;
+    token = "";
+    if (widget !== undefined) turnstile.reset(widget);
+    update();
+  }
+});
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstile" async defer
+  onerror="document.getElementById('status').textContent = 'ボット対策を読み込めませんでした。ページを読み込み直してください'"></script>
+</body>
+</html>
